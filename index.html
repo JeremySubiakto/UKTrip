@@ -93,7 +93,7 @@ img{ max-width:100%; display:block; } a{ color:inherit; text-decoration:none; } 
 .city-head{ text-align:center; margin-bottom:24px; }
 .city-head .city{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:clamp(46px,10vw,88px); line-height:1; color:var(--ink); letter-spacing:-0.01em; }
 .city-head .sub{ font-family:var(--serif); font-style:italic; font-size:clamp(17px,3.4vw,23px); color:var(--deep-rose); margin-top:8px; }
-/* ---- editorial city hero (duotone photo banner per destination) ---- */
+/* ---- editorial city hero ---- */
 .city-hero{ position:relative; border-radius:var(--r-card); overflow:hidden; margin-bottom:26px; aspect-ratio:12/5; min-height:250px; display:flex; align-items:flex-end; background:#6e3f42 center/cover no-repeat; box-shadow:var(--soft); }
 @media (max-width:640px){ .city-hero{ aspect-ratio:4/3.3; min-height:300px; } }
 .city-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(26,8,14,.36) 0%, rgba(26,8,14,.04) 22%, transparent 42%, rgba(44,14,22,.56) 78%, rgba(44,14,22,.82) 100%); }
@@ -351,7 +351,7 @@ footer .small{ font-family:var(--sans); font-size:10.5px; letter-spacing:0.24em;
 .m-motif{ display:flex; width:128px; height:128px; opacity:.45; }
 .m-motif svg{ width:100%; height:100%; filter:drop-shadow(0 2px 5px rgba(120,80,76,.28)); }
 
-/* ---- mobile / safe-area pass (she opens on iPhone) ---- */
+/* ---- mobile ---- */
 .nav{ top:calc(14px + env(safe-area-inset-top)); }
 .fab{ right:calc(18px + env(safe-area-inset-right)); bottom:calc(18px + env(safe-area-inset-bottom)); }
 @media (max-width:640px){
@@ -457,7 +457,7 @@ html:not(.revealed) .crest, html:not(.revealed) .crest *{ animation-play-state:p
 }
 @keyframes goldenGlow{ 0%,100%{ box-shadow:0 10px 26px rgba(0,0,0,.05);} 50%{ box-shadow:0 10px 30px rgba(201,164,92,.42);} }
 
-/* ---- itinerary timeline (Phase 1) ---- */
+/* ---- itinerary ---- */
 .timeline{ max-width:680px; margin:0 auto; }
 .day{ display:grid; grid-template-columns:50px 1fr; gap:16px; position:relative; padding-bottom:22px; }
 .day::before{ content:""; position:absolute; left:24px; top:44px; bottom:-4px; width:2px; background:rgba(232,197,193,.7); }
@@ -471,7 +471,7 @@ html:not(.revealed) .crest, html:not(.revealed) .crest *{ animation-play-state:p
 .day .d-link:hover{ background:var(--blush); color:var(--ink); transform:translateY(-1px); }
 .day-leg{ margin:0 0 22px; }
 
-/* ---- where we're staying (Phase 2) ---- */
+/* ---- where we're staying ---- */
 .stay{ background:linear-gradient(180deg,#FFFFFF,#FEF7F6); border:1px solid rgba(232,197,193,.5); border-radius:18px; box-shadow:var(--soft); padding:16px 18px; margin:0 0 24px; }
 .stay-top{ display:flex; align-items:center; gap:8px; margin-bottom:5px; }
 .stay-ic{ font-size:15px; }
@@ -482,17 +482,17 @@ html:not(.revealed) .crest, html:not(.revealed) .crest *{ animation-play-state:p
 .stay.base{ display:flex; align-items:center; gap:9px; }
 .stay.base .stay-line{ font-family:var(--sans); font-size:var(--t-prose-sm); color:var(--ink-soft); }
 
-/* ---- booking status chip (Phase 2) ---- */
+/* ---- booking status ---- */
 .bookchip{ display:inline-flex; align-items:center; font-family:var(--sans); font-weight:600; font-size:var(--t-caps); letter-spacing:.12em; padding:4px 10px; border-radius:var(--r-pill); }
 .bookchip.done{ color:#3f7a4f; background:rgba(120,180,120,.18); border:1px solid rgba(120,180,120,.35); }
 .bookchip.todo{ color:var(--deep-rose); background:rgba(232,197,193,.28); border:1px solid rgba(232,197,193,.55); }
 .card-body .bookchip{ align-self:flex-start; margin-top:2px; }
 
-/* ---- packing note (Phase 2) ---- */
+/* ---- packing note ---- */
 .packing{ background:rgba(232,197,193,.16); border-left:2px solid var(--blush); border-radius:0 12px 12px 0; padding:11px 14px; margin:0 0 22px; font-size:var(--t-prose-sm); color:var(--ink-soft); line-height:1.5; max-width:62ch; }
 .packing b{ color:var(--deep-rose); }
 
-/* ---- golden hour + near + card flags (Phase 3) ---- */
+/* ---- golden hour, nearby, card flags ---- */
 .golden{ font-size:var(--t-prose-sm); color:var(--gold-ink); background:rgba(201,169,110,.14); border-left:2px solid var(--gold); border-radius:0 12px 12px 0; padding:10px 13px; margin-top:14px; line-height:1.5; }
 .golden b{ color:var(--gold-ink); }
 .near{ font-size:13px; color:var(--muted); margin-top:12px; }
@@ -501,7 +501,7 @@ html:not(.revealed) .crest, html:not(.revealed) .crest *{ animation-play-state:p
 .goldchip{ display:inline-flex; align-items:center; font-family:var(--sans); font-weight:600; font-size:var(--t-caps); letter-spacing:.12em; color:var(--gold-ink); background:rgba(201,169,110,.18); border:1px solid rgba(201,169,110,.4); padding:4px 10px; border-radius:var(--r-pill); }
 
 /* ============================================================
-   THE PLANNER — draggable day-board (reuses fchip / save-pill /
+   THE PLANNER - draggable day-board (reuses fchip / save-pill /
    card / chip-link language; new bits only for drag + dropzones)
    ============================================================ */
 .sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
@@ -521,7 +521,7 @@ body.dragging{ cursor:grabbing; -webkit-user-select:none; user-select:none; }
 .tray-search input:focus{ border-color:var(--rose); box-shadow:0 0 0 3px rgba(212,165,160,.22); }
 .tray-results{ display:flex; flex-wrap:wrap; gap:7px; }
 
-/* a planner chip — same pill look as .fchip / .save-pill, plus drag affordance + tiny controls */
+/* a planner chip - same pill look as .fchip / .save-pill, plus drag affordance + tiny controls */
 .pchip{ display:inline-flex; align-items:center; gap:7px; font-family:var(--sans); font-weight:600; font-size:var(--t-ui); letter-spacing:.01em; color:var(--deep-rose); background:var(--surface); border:1px solid rgba(232,197,193,.6); padding:6px 11px; border-radius:var(--r-pill); cursor:grab; -webkit-user-select:none; user-select:none; touch-action:none; transition:background .18s,color .18s,transform .15s,box-shadow .18s,border-color .18s; }
 .pchip:hover{ transform:translateY(-1px); box-shadow:0 3px 10px rgba(176,127,122,.16); }
 .pchip:focus-visible{ outline:3px solid var(--rose); outline-offset:2px; }
@@ -573,7 +573,7 @@ body.dragging{ cursor:grabbing; -webkit-user-select:none; user-select:none; }
 @media (prefers-reduced-motion: reduce){ .pchip, .day-box{ transition:none; } .pchip:hover, .day-box.drop-hot{ transform:none; } }
 
 /* ============================================================
-   ROUTE RIBBON — our journey as a wax-seal trail: the line draws
+   ROUTE RIBBON - our journey as a wax-seal trail: the line draws
    on, stamps drop per stop, a little train rides it. Mobile-first
    (scales to any width, no tall silhouette to fight a phone).
    ============================================================ */
@@ -610,8 +610,7 @@ body.dragging{ cursor:grabbing; -webkit-user-select:none; user-select:none; }
 @keyframes rmStop{ from{ opacity:0; transform:scale(.4) translateY(-8px);} to{ opacity:1; transform:scale(1) translateY(0); } }
 
 /* ============================================================
-   MOTION POLISH — cards rise in, gently staggered, as a panel
-   opens; the FAB drifts up; honoured only when motion is welcome.
+   MOTION: cards fade in when a tab opens. Off with reduced motion.
    ============================================================ */
 @media (prefers-reduced-motion: no-preference){
   .cat-panel.active .grid > .card{ animation:cardRise .55s cubic-bezier(.2,.8,.2,1) both; }
@@ -626,7 +625,7 @@ body.dragging{ cursor:grabbing; -webkit-user-select:none; user-select:none; }
   .fab{ animation:fabIn .5s cubic-bezier(.2,.9,.3,1.2) both; }
   @keyframes fabIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
 }
-/* ===== feel polish: tactile press, focus rings, motion (2026-07) ===== */
+/* ===== button press and focus ===== */
 :root{ --ease-out:cubic-bezier(.2,.8,.2,1); --ease-spring:cubic-bezier(.34,1.42,.5,1); }
 @media (prefers-reduced-motion: no-preference){
   .nav button, .toggle button, .chip-link, .fchip, .hood-chip, .save-pill, .surprise-btn, .modal-close, .planner-tools button, .modal-actions a{ transition:transform .24s var(--ease-spring), background .2s, color .2s, box-shadow .25s, border-color .2s; }
@@ -642,7 +641,7 @@ body.dragging{ cursor:grabbing; -webkit-user-select:none; user-select:none; }
 @keyframes savePop{ 0%{ transform:scale(1);} 38%{ transform:scale(1.34);} 100%{ transform:scale(1);} }
 .nav button:focus-visible, .toggle button:focus-visible, .chip-link:focus-visible, .fchip:focus-visible, .hood-chip:focus-visible, .save-pill:focus-visible, .fab:focus-visible, .surprise-btn:focus-visible, .modal-close:focus-visible, .btn:focus-visible, .planner-tools button:focus-visible, .modal-actions a:focus-visible{ outline:2.5px solid var(--deep-rose); outline-offset:2px; border-radius:var(--r-pill); }
 .save-btn:focus-visible{ outline:2px solid #fff; outline-offset:1px; }
-/* ===== deeper polish (skill: make-interfaces-feel-better) ===== */
+/* ===== small details ===== */
 html{ -moz-osx-font-smoothing:grayscale; }
 .hero-names, .city-hero .city, .section-head h2, .routemap h3, #m-title, .card-body h3, .card-body .name, .ov-blurb, .favs-head h2{ text-wrap:balance; }
 .kicker, .hero-sub, .card-body .cuisine, .card-body .summary, .modal-body .summary, .modal-body .cuisine, .map-note, .surprise-hint, .near, .note, .packing{ text-wrap:pretty; }
@@ -651,7 +650,7 @@ html{ -moz-osx-font-smoothing:grayscale; }
 .city-hero{ box-shadow:inset 0 0 0 1px rgba(58,26,26,.06), var(--soft); }
 .save-btn{ position:relative; }
 .save-btn::after{ content:""; position:absolute; inset:-6px -3px; border-radius:40%; }
-/* ===== next level: view transitions + richer liquid glass ===== */
+/* ===== tab transitions and glass ===== */
 @media (prefers-reduced-motion: no-preference){
   ::view-transition-old(root){ animation:vtFade .24s ease both; }
   ::view-transition-new(root){ animation:vtRise .44s cubic-bezier(.2,.8,.2,1) both; }
@@ -663,7 +662,7 @@ html[data-vt] .view.content.active, html[data-vt] .cat-panel.active .grid>.card,
 .fab{ background:rgba(253,248,244,.72); -webkit-backdrop-filter:blur(16px) saturate(1.6); backdrop-filter:blur(16px) saturate(1.6); box-shadow:0 10px 28px rgba(176,127,122,.3), inset 0 1px 0 rgba(255,255,255,.6); }
 .toggle{ -webkit-backdrop-filter:blur(14px) saturate(1.4); backdrop-filter:blur(14px) saturate(1.4); box-shadow:var(--soft), inset 0 1px 0 rgba(255,255,255,.55); }
 .hood-chip{ -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-/* ===== classy details: blush selection, fine rose scrollbar ===== */
+/* ===== text selection and scrollbar ===== */
 ::selection{ background:#EFC9C4; color:#3A2225; }
 html{ scrollbar-width:thin; scrollbar-color:#D9AEA8 #F7E7E2; }
 ::-webkit-scrollbar{ width:10px; height:10px; }
@@ -685,7 +684,7 @@ html{ scrollbar-width:thin; scrollbar-color:#D9AEA8 #F7E7E2; }
 .afterword .aw-back{ margin-top:18px; font-family:var(--sans); font-weight:600; font-size:var(--t-prose-sm); color:var(--deep-rose); background:none; border:none; border-bottom:1px solid rgba(176,127,122,.35); cursor:pointer; padding:0 0 2px; }
 .why{ font-family:var(--serif); font-style:italic; font-size:var(--t-prose-sm); line-height:1.45; color:var(--deep-rose); margin:7px 0 2px; }
 .why-k{ display:block; font-family:var(--sans); font-style:normal; font-size:var(--t-caps-xs); font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-ink); margin-bottom:3px; }
-/* ---- journey panorama v2 additions ---- */
+/* ---- journey panorama ---- */
 .rm-glyph{ stroke-width:1.5; }
 .rm-gfill{ stroke-width:1.5; }
 .rm-shadow{ fill:rgba(143,92,87,.13); opacity:0; }
@@ -698,7 +697,7 @@ html{ scrollbar-width:thin; scrollbar-color:#D9AEA8 #F7E7E2; }
   .routemap.play .rm-shadow{ opacity:1; }
 }
 @keyframes rmShadowIn{ from{ opacity:0; } to{ opacity:1; } }
-/* ---- engraved medallion upgrade (appended: overrides earlier equal-specificity seal rules) ---- */
+/* ---- seals, has to come after the seal rules above ---- */
 .seal-coin{ fill:url(#slFace); }
 .seal-rim{ stroke-width:2.2; }
 .seal-ring2{ stroke-width:.8; opacity:.85; }
@@ -983,10 +982,10 @@ html{ scrollbar-width:thin; scrollbar-color:#D9AEA8 #F7E7E2; }
 
 <script>
 /* ============================================================
-   GOOGLE KEY — OFF by default to prevent charges.
+   GOOGLE KEY - OFF by default to prevent charges.
    Do ALL of these before re-adding a key, or you risk another bill:
    1) Create a NEW key (delete the old, exposed one first).
-   2) RESTRICT IT TO YOUR LIVE SITE ONLY — this is what stops dev/preview
+   2) RESTRICT IT TO YOUR LIVE SITE ONLY - this is what stops dev/preview
       reloads from spending money:
         Credentials → key → Application restrictions → Websites →
         add  https://YOUR-USERNAME.github.io/*
@@ -1002,14 +1001,14 @@ const CONFIG = { googleApiKey: "AIzaSyA3UtGx7zQpLWJbqFtYVbc3GDyryzQOuLw" };
 /* SPA: keep our own scroll control on refresh (don't let the browser restore an old position) */
 if("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-/* JEREMY: set the real first day of the trip (YYYY-MM-DD). The hero counts down to this and the planner dates from it. */
+/* first day of the trip (YYYY-MM-DD). The hero counts down to this and the planner dates from it. */
 const TRIP_START = new Date("2026-07-27T00:00:00");
-/* One source of truth for the trip length — the hero copy, the planner title, and the day-grid all read this. */
+/* One source of truth for the trip length - the hero copy, the planner title, and the day-grid all read this. */
 const TRIP_DAYS = 15;
 const NUM_WORDS = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine","thirty"];
 function numWord(n){ return NUM_WORDS[n] || String(n); }
 
-/* day-by-day shape — edit freely. `dest` must be a DEST_ORDER key; add a `travel` leg to show an inter-city train. */
+/* day-by-day shape - edit freely. `dest` must be a DEST_ORDER key; add a `travel` leg to show an inter-city train. */
 const ITINERARY = [
   { dest:"london",   plan:"Land, drop the bags, and wander Notting Hill as the light goes." },
   { dest:"london",   plan:"South Kensington museums in the morning, Portobello on a Saturday." },
@@ -1027,7 +1026,7 @@ const ITINERARY = [
   { dest:"scotland", plan:"One last slow morning, Calton Hill at sunset, then home." },
 ];
 
-/* JEREMY: fill in the real places + dates. Hampstead is a day trip from the London base. */
+/* places and dates. Hampstead is a day trip from the London base. */
 const STAYS = {
   london:   { name:"[our London stay]",   area:"Notting Hill", checkin:"10 Jul", checkout:"16 Jul" },
   hampstead:{ base:"london" },
@@ -1085,7 +1084,7 @@ const DEST_META = {
     best:"Long summer days; take the train up, it's the lovely part.", areas:"Edinburgh · Glasgow · the Highlands & Skye" },
 };
 const CAT_ORDER = ["restaurants","coffee","matcha","wellness","pubs","things","landmarks","parks"];
-/* emoji stays ONLY for the beloved map pins; the UI tabs use engraved monoline icons */
+/* emoji only on the map pins */
 const CAT_META = {
   restaurants:{ label:"Restaurants", emoji:"🍽", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v5.5a2 2 0 0 0 2 2V21M9 3v5M5 3v5"/><path d="M17.5 3c-1.9 1.3-2.7 3.5-2.7 6 0 1.7.9 2.4 2.7 2.4V21"/></svg>' },
   coffee:     { label:"Coffee",       emoji:"☕", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5h10v4.5a5 5 0 0 1-10 0z"/><path d="M15 10.5h1.5a2.3 2.3 0 0 1 0 4.6H15"/><path d="M8.2 6.4c-.7-1 .4-1.5.4-2.4M11.6 6.4c-.7-1 .4-1.5.4-2.4"/><path d="M4.5 20.5h11"/></svg>' },
@@ -1106,7 +1105,7 @@ const FLAG = {
 };
 function flagHTML(country){ return `<span class="flag">${FLAG[country]||""}</span>`; }
 
-/* per-place travel-stamp seal (the destination "logo") — engraved medallion edition */
+/* per-place travel-stamp seal (the destination "logo") - engraved medallion edition */
 const SEAL = {
   london:   { name:"LONDON",    country:"ENGLAND", emblem:`<path d="M84,132 h32"/><path d="M92,132 V90 M108,132 V90"/><path d="M92,124 h16 M92,100 h16"/><path d="M95,118 v-9 M100,118 v-9 M105,118 v-9"/><path d="M90,90 h20 M90,90 V72 M110,90 V72 M90,72 h20"/><circle cx="100" cy="81" r="6.6"/><path d="M100,81 V75.4 M100,81 l3.8,2.3"/><path d="M91,72 V64 M109,72 V64 M91,64 h18 M95,70 v-4 M100,70 v-5 M105,70 v-4"/><path d="M91,64 L100,54 L109,64 M100,54 V50"/>` },
   hampstead:{ name:"HAMPSTEAD", country:"ENGLAND", emblem:`<path d="M76,132 q24,-6 48,0"/><path d="M96,132 C96,120 98,111 96,103 M104,132 C104,120 102,111 104,103"/><path d="M98,111 L90,102 M102,113 L110,103"/><path d="M74,90 Q62,80 76,72 Q74,58 90,62 Q100,51 110,62 Q126,58 124,72 Q138,80 126,90 Q130,103 114,102 Q100,111 86,102 Q70,103 74,90 Z"/><path d="M85,90 q8,7 15,1 M101,92 q7,5 13,-2"/>` },
@@ -1213,7 +1212,7 @@ const DOODLE = {
 };
 
 /* ============================================================
-   DATA — every place. dest + cat. price 1..4 | entry "free"/"paid · ~£.."
+   DATA - every place. dest + cat. price 1..4 | entry "free"/"paid · ~£.."
    ============================================================ */
 const PLACES = [
   /* ===================== LONDON · RESTAURANTS ===================== */
@@ -2058,7 +2057,7 @@ const PLACES = [
     summary:"A lovely West End garden centred on the Kibble Palace, a vast domed Victorian glasshouse of ferns and marble statues. Free, gentle and pretty year-round.",
     tags:["glasshouse","free","Glasgow"] },
 
-  /* ===================== LONDON · WELLNESS (added) ===================== */
+  /* ===================== LONDON · WELLNESS ===================== */
   { id:"heartcore-nottinghill", dest:"london", cat:"wellness", name:"Heartcore", hood:"Notting Hill, W11",
     cuisine:"Reformer pilates studio",
     summary:"Low light, a long row of reformers, and a class that leaves your legs shaking by the end. The Notting Hill studio is the prettiest of them. Book the early slot and walk out into the market after.",
@@ -2084,7 +2083,7 @@ const PLACES = [
     summary:"Part gym, part café, part apothecary. The Notting Hill set come for the trainers and stay for the shakes. Calm, white, and quietly pleased with itself.",
     tags:["wellness","Notting Hill"] },
 
-  /* ===================== LONDON · MORE CAFÉS (added) ===================== */
+  /* ===================== LONDON · MORE CAFÉS ===================== */
   { id:"peggy-porschen", dest:"london", cat:"coffee", name:"Peggy Porschen", hood:"Belgravia, SW1", price:2,
     cuisine:"Pink cake parlour",
     summary:"The pink corner everyone photographs. Flowers up the walls, cakes under glass domes, hot chocolate that arrives looking like a painting. Take the window seat and order a slice of the layer cake.",
@@ -2105,7 +2104,7 @@ const PLACES = [
     summary:"A 1920s car showroom turned grand café. Black-and-gold pillars, white cloths, and the best people-watching in town over afternoon tea or a late breakfast.",
     tags:["grand café","afternoon tea","Piccadilly","iconic"], badge:"a London institution" },
 
-  /* ===================== LONDON · MORE HIGH-END (added) ===================== */
+  /* ===================== LONDON · MORE HIGH-END ===================== */
   { id:"sexy-fish", dest:"london", cat:"restaurants", name:"Sexy Fish", hood:"Berkeley Square, Mayfair", price:4,
     cuisine:"Asian seafood, glamour",
     summary:"Damien Hirst mermaids, a wall of living coral, and a martini list as long as your arm. Loud and golden and over the top. Go for the room as much as the robata.",
@@ -2131,7 +2130,7 @@ const PLACES = [
     summary:"Real antiquities on the walls, a Greco-Roman menu to match, and theatre in every corner. Absurd in the best way, and rather wonderful for a special night.",
     tags:["opulent","Greek-Italian","Mayfair"] },
 
-  /* ---------- things to do (added 2026-07: the doing, not just the eating) ---------- */
+  /* ---------- things to do ---------- */
   { id:"electric-cinema", dest:"london", cat:"things", name:"The Electric Cinema", hood:"Portobello Rd, Notting Hill", price:2,
     cuisine:"Cinema in armchairs, since 1910", feature:true,
     why:"Velvet armchairs, footstools, wine carried to your seat in the dark. The best date in Notting Hill, and it is not close.",
@@ -2267,7 +2266,7 @@ const PLACES = [
     bookingUrl:"https://westcoastrailways.co.uk", bookingLabel:"Book seats",
     tip:"Books out months ahead. Left side outbound for the viaduct curve." },
 
-  /* INSERT-NEW-PLACES-HERE */
+  /* new places go here */
 ];
 
 const baseCat = (c)=>c;
@@ -2338,7 +2337,7 @@ updateFab();
 const priceMarkup = (lvl)=> lvl ? `${"£".repeat(lvl)}<span class="off">${"£".repeat(4-lvl)}</span>` : "";
 const mapsUrl = (p)=> "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${p.name} ${p.hood}`);
 
-/* placeholder art — unique seeded gradient + soft category line-icon (so key-free cards still feel designed) */
+/* placeholder art - unique seeded gradient + soft category line-icon (so key-free cards still feel designed) */
 function hashId(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; } return h; }
 const CAT_GRAD = {
   restaurants:["#F8E7E5","#E8C5C1","#D4A5A0"],
@@ -2719,7 +2718,7 @@ function playRouteMap(){
   });
 })();
 
-/* ---------- countdown + day-by-day itinerary (Phase 1) ---------- */
+/* ---------- countdown + day-by-day itinerary ---------- */
 (function(){
   const el=document.getElementById("heroCount"); if(!el) return;
   const days=Math.ceil((TRIP_START.getTime()-Date.now())/86400000);
@@ -2774,7 +2773,7 @@ function trainLegHTML(t){
     ${t.url?`<div class="modal-actions" style="margin-top:2px;"><a class="chip-link solid" href="${t.url}" target="_blank" rel="noopener">${t.label||"Book"} ↗</a></div>`:""}</div>`;
 }
 /* ============================================================
-   THE PLANNER — a flexible, draggable {TRIP_DAYS}-day board.
+   THE PLANNER - a flexible, draggable {TRIP_DAYS}-day board.
    Intentionally unscheduled: drag cities / places / saved picks
    onto any day and rearrange freely. Touch-first via Pointer
    Events (native HTML5 drag-and-drop fails on iOS Safari), with
@@ -2870,7 +2869,7 @@ function trainLegHTML(t){
     if(!cand) return;
     const x=e.clientX, y=e.clientY;
     if(!drag){
-      if(Math.hypot(x-cand.x, y-cand.y) < 6) return; /* movement threshold — let taps stay taps */
+      if(Math.hypot(x-cand.x, y-cand.y) < 6) return; /* movement threshold - let taps stay taps */
       drag={ kind:cand.kind, ref:cand.ref, uid:cand.uid, targetDay:null, targetIndex:null };
       ghost=makeGhost(cand.el); document.body.classList.add("dragging");
       if(cand.uid){ const el=root.querySelector(`.pchip[data-uid="${cand.uid}"]`); if(el) el.classList.add("dragging-src"); }
@@ -3047,7 +3046,7 @@ function trainLegHTML(t){
     const m = /(?:^|[#&])plan=([^&]+)/.exec(location.hash||""); if(!m) return;
     const incoming = decodePlan(m[1]);
     if(!incoming){ clearHash(); return; }
-    if(planSig(incoming)===planSig(plan)){ clearHash(); return; } /* your own link, or identical to local — no need to ask */
+    if(planSig(incoming)===planSig(plan)){ clearHash(); return; } /* your own link, or identical to local - no need to ask */
     showView("days"); showSharePrompt(incoming);
   }
 
@@ -3097,7 +3096,7 @@ const CITY_VIEW = {
 };
 /* ---------- interactive map: free OpenStreetMap via Leaflet (no key, no billing) ---------- */
 let lmap=null, lmarkers=[];
-const PLACE_COORDS = {"maine-mayfair":[51.50843,-0.14389],"the-dover":[51.50424,-0.12688],"bouchon-racine":[51.52161,-0.10948],"claridges":[51.51255,-0.148],"bottarga":[51.48339,-0.17661],"automat":[51.50826,-0.14584],"farm-girl":[51.51204,-0.20076],"elan-cafe":[51.50684,-0.15184],"laduree":[51.51449,-0.20074],"butter-bakery":[51.5177,-0.20139],"biscuiteers":[51.51558,-0.2057],"farm-girl-coffee":[51.50442,-0.20046],"leto":[51.509,-0.13637],"churchill-arms":[51.50688,-0.19487],"george-inn":[51.39155,-0.20388],"dickies-bar":[51.51304,-0.14405],"red-room":[51.50909,-0.14328],"va":[51.49589,-0.17288],"nhm":[51.49651,-0.176],"tate-modern":[51.50743,-0.09934],"national-gallery":[51.50872,-0.12859],"tower-of-london":[51.50822,-0.07619],"kensington-palace":[51.50509,-0.18763],"sky-garden":[51.51127,-0.08354],"borough-market":[51.50558,-0.0902],"portobello":[51.51609,-0.20512],"the-shard":[51.50451,-0.08644],"core-clare-smyth":[51.51272,-0.20311],"sketch":[51.51273,-0.14149],"helene-darroze":[51.50905,-0.15149],"gordon-ramsay-rhr":[51.48551,-0.16206],"a-wong":[51.493,-0.14054],"ikoyi":[51.51243,-0.11515],"gymkhana":[51.50848,-0.14149],"kitchen-table":[51.52039,-0.13648],"kol":[51.51479,-0.15753],"brat":[51.52427,-0.07669],"clove-club":[51.52708,-0.07916],"st-john":[51.52048,-0.10127],"monmouth":[51.51437,-0.1268],"kaffeine":[51.51845,-0.14034],"watchhouse":[51.51108,-0.12238],"how-matcha":[51.51282,-0.20598],"tsujiri":[51.54393,-0.00891],"tea-parlour":[51.51045,-0.12945],"cafe-kitsune":[51.51107,-0.13255],"connaught-bar":[51.50881,0.03943],"american-bar-savoy":[51.50987,-0.12715],"tayer-elementary":[51.52502,-0.09151],"cheshire-cheese":[51.51434,-0.10718],"gordons-wine":[51.50792,-0.12331],"british-museum":[51.51938,-0.12749],"st-pauls":[51.51379,-0.09845],"westminster-abbey":[51.4986,-0.1317],"tower-bridge":[51.50552,-0.07537],"buckingham-palace":[51.50083,-0.143],"stamford-bridge":[51.50415,-0.12802],"emirates-stadium":[51.50626,-0.13251],"spurs-stadium":[51.60416,-0.06626],"hyde-park":[51.50749,-0.16221],"regents-park":[51.52846,-0.15477],"st-james-park":[51.49928,-0.13459],"kyoto-garden":[51.51192,-0.13255],"richmond-park":[51.43851,-0.27474],"kew-gardens":[51.4782,-0.29689],"primrose-hill":[51.53929,-0.14073],"jin-kichi":[51.55728,-0.17843],"the-wells":[51.55873,-0.1736],"la-gaffe":[51.55933,-0.17848],"ginger-white":[51.5603,-0.17571],"louis-patisserie":[51.56321,-0.17993],"brew-house-kenwood":[51.56762,-0.17136],"holly-bush":[51.55789,-0.17932],"spaniards-inn":[51.57023,-0.17372],"the-flask-hampstead":[51.5566,-0.17725],"old-bull-bush":[51.56757,-0.18262],"kenwood-house":[51.57155,-0.16734],"keats-house":[51.55552,-0.16794],"parliament-hill":[51.55962,-0.15977],"hampstead-pergola":[51.5656,-0.18397],"hampstead-heath":[51.56415,-0.16717],"golders-hill-park":[51.56794,-0.18361],"olive-tree":[51.37697,-2.36334],"menu-gordon-jones":[51.37414,-2.36677],"hywel-jones":[51.38439,-2.36249],"scallop-shell":[51.38292,-2.36578],"beckford-bottle-shop":[51.38647,-2.3621],"colonna-small":[51.38274,-2.36441],"mokoko":[51.38135,-2.36022],"society-cafe":[51.38102,-2.36311],"landrace":[51.38592,-2.35992],"star-inn-bath":[51.38782,-2.36016],"saracens-head":[51.38152,-2.35468],"the-raven":[51.38312,-2.36197],"garricks-head":[51.38489,-2.35739],"roman-baths":[51.38103,-2.35968],"royal-crescent":[51.38727,-2.36823],"bath-abbey":[51.38145,-2.35887],"pulteney-bridge":[51.38304,-2.35792],"thermae-spa":[51.38057,-2.36103],"the-circus-bath":[51.3862,-2.36376],"jane-austen-centre":[51.38407,-2.36313],"royal-victoria-park":[51.38654,-2.37559],"prior-park":[51.37734,-2.36334],"alexandra-park":[51.37391,-2.35927],"ynyshir":[51.62625,-3.41239],"gorse":[51.88637,-4.74814],"heaneys":[51.48517,-3.20134],"asador-44":[51.48007,-3.18054],"bullys":[51.48468,-3.16351],"coffee-barker":[51.48589,-3.16743],"hard-lines":[51.48029,-3.17867],"uncommon-ground":[51.47825,-3.17743],"city-arms-cardiff":[51.48,-3.18096],"tiny-rebel-cardiff":[51.4799,-3.18116],"goat-major":[51.48098,-3.18059],"cardiff-castle":[51.48233,-3.18117],"principality-stadium":[51.47825,-3.18263],"cardiff-bay":[51.46396,-3.16414],"portmeirion":[52.91345,-4.09935],"conwy-castle":[53.28003,-3.82559],"caernarfon-castle":[53.13935,-4.27684],"yr-wyddfa":[52.92654,-4.13059],"llandudno":[51.48701,-3.17163],"harlech-castle":[52.85997,-4.10914],"bute-park":[51.48734,-3.1883],"roath-park":[51.50091,-3.17273],"fairy-glen":[51.48093,-3.16436],"witchery":[55.94881,-3.19563],"stockbridge":[55.95537,-3.18416],"six-by-nico":[55.95449,-3.19747],"cafe-st-honore":[55.95409,-3.20024],"chaophraya":[55.9522,-3.20307],"timberyard":[55.94635,-3.20173],"little-chartroom":[55.97258,-3.17596],"cairngorm":[57.15475,-2.13824],"fortitude":[55.95617,-3.17185],"bow-bar":[55.95427,-3.18512],"sheep-heid":[55.95526,-3.19147],"edinburgh-castle":[55.94869,-3.20042],"arthurs-seat":[55.94407,-3.1616],"royal-mile":[55.94929,-3.19357],"nms":[55.94707,-3.18934],"dean-village":[55.95226,-3.21822],"calton-hill":[55.95525,-3.1828],"cail-bruich":[55.87751,-4.28924],"unalome":[55.95496,-3.18992],"ox-and-finch":[55.86579,-4.28475],"crabshakk":[55.86502,-4.28471],"ka-pao":[55.87714,-4.29037],"three-chimneys":[57.44338,-6.64196],"loch-bay":[57.50748,-6.57743],"kinloch-lodge":[57.1756,-5.79774],"papercup":[55.86392,-4.29873],"spitfire-espresso":[55.85753,-4.24301],"pot-still":[55.8629,-4.25772],"oran-mor":[55.87756,-4.2897],"horse-shoe-bar":[55.93157,-4.49506],"kelvingrove-museum":[55.86858,-4.29063],"glasgow-cathedral":[55.95554,-3.19312],"riverside-museum":[55.86523,-4.30617],"eilean-donan":[57.2741,-5.51592],"glenfinnan":[56.87582,-5.42932],"loch-lomond":[56.1562,-4.65638],"glencoe":[56.68276,-5.10146],"old-man-storr":[57.50696,-6.17464],"quiraing":[57.64526,-6.27485],"fairy-pools":[57.41374,-6.20375],"ben-nevis":[56.79686,-5.00353],"princes-st-gardens":[55.95025,-3.19949],"rbge":[55.96529,-3.20886],"the-meadows":[55.94234,-3.19429],"kelvingrove-park":[55.86926,-4.28729],"glasgow-botanic":[55.87989,-4.29202],"heartcore-nottinghill":[51.50848,-0.19738],"equinox-stjames":[51.5054,-0.134],"third-space-mayfair":[51.5096,-0.1476],"kxu-chelsea":[51.49355,-0.1586],"bodyism-nottinghill":[51.51447,-0.2011],"peggy-porschen":[51.49329,-0.15054],"eln-mayfair":[51.5096,-0.1476],"saint-aymes":[51.518,-0.15],"the-wolseley":[51.50739,-0.14091],"sexy-fish":[51.50937,-0.14432],"amazonico-london":[51.50954,-0.14459],"isabel-mayfair":[51.50964,-0.14279],"scotts-mayfair":[51.5103,-0.149],"bacchanalia-mayfair":[51.5103,-0.149],"electric-cinema":[51.51581,-0.20489],"notting-hill-bookshop":[51.51554,-0.20292],"daunt-books":[51.52059,-0.15171],"columbia-road-market":[51.52977,-0.06915],"west-end-night":[51.51157,-0.12881],"thames-clipper-dusk":[51.50701,-0.1214],"fortnums-tea":[51.50843,-0.13805],"hampstead-ponds":[51.56062,-0.15837],"everyman-hampstead":[51.55598,-0.1787],"keith-fawkes":[51.55663,-0.1777],"burgh-house":[51.55893,-0.1769],"bath-boating":[51.3897,-2.34864],"topping-books":[51.38146,-2.35818],"theatre-royal-bath":[51.38126,-2.36303],"sally-lunns":[51.38096,-2.3585],"bath-skyline":[51.3768,-2.3335],"ffestiniog-railway":[52.92543,-4.12811],"spillers-records":[51.48047,-3.17823],"wales-millennium":[51.46508,-3.16323],"national-museum-cardiff":[51.48594,-3.17673],"st-fagans":[51.487,-3.2735],"edinburgh-fringe":[55.9495,-3.1901],"mary-kings-close":[55.9499,-3.1905],"scottish-national-gallery":[55.9509,-3.1957],"jazz-bar-edinburgh":[55.9475,-3.188],"mackintosh-willow":[55.8652,-4.2569],"jacobite-steam":[56.8204,-5.1062]}; /* id -> {lat,lng} — geocoded from OSM; injected below */
+const PLACE_COORDS = {"maine-mayfair":[51.50843,-0.14389],"the-dover":[51.50424,-0.12688],"bouchon-racine":[51.52161,-0.10948],"claridges":[51.51255,-0.148],"bottarga":[51.48339,-0.17661],"automat":[51.50826,-0.14584],"farm-girl":[51.51204,-0.20076],"elan-cafe":[51.50684,-0.15184],"laduree":[51.51449,-0.20074],"butter-bakery":[51.5177,-0.20139],"biscuiteers":[51.51558,-0.2057],"farm-girl-coffee":[51.50442,-0.20046],"leto":[51.509,-0.13637],"churchill-arms":[51.50688,-0.19487],"george-inn":[51.39155,-0.20388],"dickies-bar":[51.51304,-0.14405],"red-room":[51.50909,-0.14328],"va":[51.49589,-0.17288],"nhm":[51.49651,-0.176],"tate-modern":[51.50743,-0.09934],"national-gallery":[51.50872,-0.12859],"tower-of-london":[51.50822,-0.07619],"kensington-palace":[51.50509,-0.18763],"sky-garden":[51.51127,-0.08354],"borough-market":[51.50558,-0.0902],"portobello":[51.51609,-0.20512],"the-shard":[51.50451,-0.08644],"core-clare-smyth":[51.51272,-0.20311],"sketch":[51.51273,-0.14149],"helene-darroze":[51.50905,-0.15149],"gordon-ramsay-rhr":[51.48551,-0.16206],"a-wong":[51.493,-0.14054],"ikoyi":[51.51243,-0.11515],"gymkhana":[51.50848,-0.14149],"kitchen-table":[51.52039,-0.13648],"kol":[51.51479,-0.15753],"brat":[51.52427,-0.07669],"clove-club":[51.52708,-0.07916],"st-john":[51.52048,-0.10127],"monmouth":[51.51437,-0.1268],"kaffeine":[51.51845,-0.14034],"watchhouse":[51.51108,-0.12238],"how-matcha":[51.51282,-0.20598],"tsujiri":[51.54393,-0.00891],"tea-parlour":[51.51045,-0.12945],"cafe-kitsune":[51.51107,-0.13255],"connaught-bar":[51.50881,0.03943],"american-bar-savoy":[51.50987,-0.12715],"tayer-elementary":[51.52502,-0.09151],"cheshire-cheese":[51.51434,-0.10718],"gordons-wine":[51.50792,-0.12331],"british-museum":[51.51938,-0.12749],"st-pauls":[51.51379,-0.09845],"westminster-abbey":[51.4986,-0.1317],"tower-bridge":[51.50552,-0.07537],"buckingham-palace":[51.50083,-0.143],"stamford-bridge":[51.50415,-0.12802],"emirates-stadium":[51.50626,-0.13251],"spurs-stadium":[51.60416,-0.06626],"hyde-park":[51.50749,-0.16221],"regents-park":[51.52846,-0.15477],"st-james-park":[51.49928,-0.13459],"kyoto-garden":[51.51192,-0.13255],"richmond-park":[51.43851,-0.27474],"kew-gardens":[51.4782,-0.29689],"primrose-hill":[51.53929,-0.14073],"jin-kichi":[51.55728,-0.17843],"the-wells":[51.55873,-0.1736],"la-gaffe":[51.55933,-0.17848],"ginger-white":[51.5603,-0.17571],"louis-patisserie":[51.56321,-0.17993],"brew-house-kenwood":[51.56762,-0.17136],"holly-bush":[51.55789,-0.17932],"spaniards-inn":[51.57023,-0.17372],"the-flask-hampstead":[51.5566,-0.17725],"old-bull-bush":[51.56757,-0.18262],"kenwood-house":[51.57155,-0.16734],"keats-house":[51.55552,-0.16794],"parliament-hill":[51.55962,-0.15977],"hampstead-pergola":[51.5656,-0.18397],"hampstead-heath":[51.56415,-0.16717],"golders-hill-park":[51.56794,-0.18361],"olive-tree":[51.37697,-2.36334],"menu-gordon-jones":[51.37414,-2.36677],"hywel-jones":[51.38439,-2.36249],"scallop-shell":[51.38292,-2.36578],"beckford-bottle-shop":[51.38647,-2.3621],"colonna-small":[51.38274,-2.36441],"mokoko":[51.38135,-2.36022],"society-cafe":[51.38102,-2.36311],"landrace":[51.38592,-2.35992],"star-inn-bath":[51.38782,-2.36016],"saracens-head":[51.38152,-2.35468],"the-raven":[51.38312,-2.36197],"garricks-head":[51.38489,-2.35739],"roman-baths":[51.38103,-2.35968],"royal-crescent":[51.38727,-2.36823],"bath-abbey":[51.38145,-2.35887],"pulteney-bridge":[51.38304,-2.35792],"thermae-spa":[51.38057,-2.36103],"the-circus-bath":[51.3862,-2.36376],"jane-austen-centre":[51.38407,-2.36313],"royal-victoria-park":[51.38654,-2.37559],"prior-park":[51.37734,-2.36334],"alexandra-park":[51.37391,-2.35927],"ynyshir":[51.62625,-3.41239],"gorse":[51.88637,-4.74814],"heaneys":[51.48517,-3.20134],"asador-44":[51.48007,-3.18054],"bullys":[51.48468,-3.16351],"coffee-barker":[51.48589,-3.16743],"hard-lines":[51.48029,-3.17867],"uncommon-ground":[51.47825,-3.17743],"city-arms-cardiff":[51.48,-3.18096],"tiny-rebel-cardiff":[51.4799,-3.18116],"goat-major":[51.48098,-3.18059],"cardiff-castle":[51.48233,-3.18117],"principality-stadium":[51.47825,-3.18263],"cardiff-bay":[51.46396,-3.16414],"portmeirion":[52.91345,-4.09935],"conwy-castle":[53.28003,-3.82559],"caernarfon-castle":[53.13935,-4.27684],"yr-wyddfa":[52.92654,-4.13059],"llandudno":[51.48701,-3.17163],"harlech-castle":[52.85997,-4.10914],"bute-park":[51.48734,-3.1883],"roath-park":[51.50091,-3.17273],"fairy-glen":[51.48093,-3.16436],"witchery":[55.94881,-3.19563],"stockbridge":[55.95537,-3.18416],"six-by-nico":[55.95449,-3.19747],"cafe-st-honore":[55.95409,-3.20024],"chaophraya":[55.9522,-3.20307],"timberyard":[55.94635,-3.20173],"little-chartroom":[55.97258,-3.17596],"cairngorm":[57.15475,-2.13824],"fortitude":[55.95617,-3.17185],"bow-bar":[55.95427,-3.18512],"sheep-heid":[55.95526,-3.19147],"edinburgh-castle":[55.94869,-3.20042],"arthurs-seat":[55.94407,-3.1616],"royal-mile":[55.94929,-3.19357],"nms":[55.94707,-3.18934],"dean-village":[55.95226,-3.21822],"calton-hill":[55.95525,-3.1828],"cail-bruich":[55.87751,-4.28924],"unalome":[55.95496,-3.18992],"ox-and-finch":[55.86579,-4.28475],"crabshakk":[55.86502,-4.28471],"ka-pao":[55.87714,-4.29037],"three-chimneys":[57.44338,-6.64196],"loch-bay":[57.50748,-6.57743],"kinloch-lodge":[57.1756,-5.79774],"papercup":[55.86392,-4.29873],"spitfire-espresso":[55.85753,-4.24301],"pot-still":[55.8629,-4.25772],"oran-mor":[55.87756,-4.2897],"horse-shoe-bar":[55.93157,-4.49506],"kelvingrove-museum":[55.86858,-4.29063],"glasgow-cathedral":[55.95554,-3.19312],"riverside-museum":[55.86523,-4.30617],"eilean-donan":[57.2741,-5.51592],"glenfinnan":[56.87582,-5.42932],"loch-lomond":[56.1562,-4.65638],"glencoe":[56.68276,-5.10146],"old-man-storr":[57.50696,-6.17464],"quiraing":[57.64526,-6.27485],"fairy-pools":[57.41374,-6.20375],"ben-nevis":[56.79686,-5.00353],"princes-st-gardens":[55.95025,-3.19949],"rbge":[55.96529,-3.20886],"the-meadows":[55.94234,-3.19429],"kelvingrove-park":[55.86926,-4.28729],"glasgow-botanic":[55.87989,-4.29202],"heartcore-nottinghill":[51.50848,-0.19738],"equinox-stjames":[51.5054,-0.134],"third-space-mayfair":[51.5096,-0.1476],"kxu-chelsea":[51.49355,-0.1586],"bodyism-nottinghill":[51.51447,-0.2011],"peggy-porschen":[51.49329,-0.15054],"eln-mayfair":[51.5096,-0.1476],"saint-aymes":[51.518,-0.15],"the-wolseley":[51.50739,-0.14091],"sexy-fish":[51.50937,-0.14432],"amazonico-london":[51.50954,-0.14459],"isabel-mayfair":[51.50964,-0.14279],"scotts-mayfair":[51.5103,-0.149],"bacchanalia-mayfair":[51.5103,-0.149],"electric-cinema":[51.51581,-0.20489],"notting-hill-bookshop":[51.51554,-0.20292],"daunt-books":[51.52059,-0.15171],"columbia-road-market":[51.52977,-0.06915],"west-end-night":[51.51157,-0.12881],"thames-clipper-dusk":[51.50701,-0.1214],"fortnums-tea":[51.50843,-0.13805],"hampstead-ponds":[51.56062,-0.15837],"everyman-hampstead":[51.55598,-0.1787],"keith-fawkes":[51.55663,-0.1777],"burgh-house":[51.55893,-0.1769],"bath-boating":[51.3897,-2.34864],"topping-books":[51.38146,-2.35818],"theatre-royal-bath":[51.38126,-2.36303],"sally-lunns":[51.38096,-2.3585],"bath-skyline":[51.3768,-2.3335],"ffestiniog-railway":[52.92543,-4.12811],"spillers-records":[51.48047,-3.17823],"wales-millennium":[51.46508,-3.16323],"national-museum-cardiff":[51.48594,-3.17673],"st-fagans":[51.487,-3.2735],"edinburgh-fringe":[55.9495,-3.1901],"mary-kings-close":[55.9499,-3.1905],"scottish-national-gallery":[55.9509,-3.1957],"jazz-bar-edinburgh":[55.9475,-3.188],"mackintosh-willow":[55.8652,-4.2569],"jacobite-steam":[56.8204,-5.1062]}; /* id -> {lat,lng} - geocoded from OSM; injected below */
 function destBounds(dest){
   const pts = PLACES.filter(p=>p.dest===dest && PLACE_COORDS[p.id]).map(p=>PLACE_COORDS[p.id]);
   if(!pts.length) return null;
@@ -3105,7 +3104,7 @@ function destBounds(dest){
   pts.forEach(c=> b.extend([c[1], c[0]]));
   return b;
 }
-/* our own cartography, designed not filtered: cream land, white roads with rose
+/* map colors: cream land, white roads with rose
    casings, rose water, gold city names, italic rose neighbourhoods. */
 const BLUSH_MAP_STYLE = {
   version: 8,
@@ -3326,7 +3325,7 @@ async function buildMap(){
   mapBuilt=true; mapFrame.classList.add("live");
   PLACES.forEach(addMarker);
 }
-/* dormant — Google map builder (kept for when a key returns; the live map is Leaflet/OSM above) */
+/* dormant - Google map builder (kept for when a key returns; the live map is Leaflet/OSM above) */
 async function ensureGoogleMap(){
   if(!CONFIG.googleApiKey) return;
   if(!await ensureGoogleLib()) return;
@@ -3335,13 +3334,13 @@ async function ensureGoogleMap(){
   enrichPlaces(PLACES.filter(p=>p.dest===currentDest));
 }
 
-/* lazy enrichment — only fetch the places you're actually looking at (saves quota) */
+/* lazy enrichment - only fetch the places you're actually looking at (saves quota) */
 let placesLib = null, _libPromise = null;
 const enrichQueued = new Set();
 function ensureGoogleLib(){
   if(!CONFIG.googleApiKey) return Promise.resolve(false);
   if(placesLib) return Promise.resolve(true);
-  if(_libPromise) return _libPromise; /* a load is already in flight — reuse it, never inject Google twice */
+  if(_libPromise) return _libPromise; /* a load is already in flight - reuse it, never inject Google twice */
   _libPromise = (async ()=>{
     try{
       await loadGoogle(CONFIG.googleApiKey);
@@ -3371,7 +3370,7 @@ function enrichActivePanel(dest){
   const cat = panel.dataset.cat;
   enrichPlaces(cat==="overview" ? PLACES.filter(p=>p.dest===dest && (p.feature||p.badge)).slice(0,4) : PLACES.filter(p=>p.dest===dest && p.cat===cat));
 }
-/* ---------- typical-July weather + daylight per city (Open-Meteo archive — free, no key, no billing) ---------- */
+/* ---------- typical-July weather + daylight per city (Open-Meteo archive - free, no key, no billing) ---------- */
 const WX_KEY="le_weather_v1";
 const WX_COORDS = { london:{lat:51.51,lng:-0.13}, hampstead:{lat:51.56,lng:-0.18}, bath:{lat:51.38,lng:-2.36}, wales:{lat:51.48,lng:-3.18}, scotland:{lat:55.95,lng:-3.19} };
 function loadWx(){ try{ return JSON.parse(localStorage.getItem(WX_KEY)||"{}"); }catch(_){ return {}; } }
@@ -3414,7 +3413,7 @@ function applyHero(dest){ const el=document.getElementById("hero-"+dest); if(el 
 async function fetchCityHero(dest){
   const el=document.getElementById("hero-"+dest); if(!el) return;
   if(HERO[dest]){ applyHero(dest); return; }
-  if(!CONFIG.googleApiKey) return; /* no key — keep the blush gradient header */
+  if(!CONFIG.googleApiKey) return; /* no key - keep the blush gradient header */
   if(!await ensureGoogleLib()) return;
   try{
     const { places } = await placesLib.searchByText({ textQuery:HERO_QUERY[dest]||(DEST_META[dest]&&DEST_META[dest].name)||dest, fields:["photos"], maxResultCount:1 });
